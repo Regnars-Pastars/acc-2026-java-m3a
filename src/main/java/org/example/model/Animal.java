@@ -1,5 +1,9 @@
 package org.example.model;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 public sealed abstract class Animal permits Monkey, Bird, Cat, Dog, Lizard {
     private final AnimalId id;
     private String name;
@@ -11,22 +15,6 @@ public sealed abstract class Animal permits Monkey, Bird, Cat, Dog, Lizard {
         this.name = name;
         this.age = age;
         this.adoptionStatus = AdoptionStatus.AVAILABLE;
-    }
-
-    public AnimalId getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public int getAge() {
-        return age;
-    }
-
-    public AdoptionStatus getAdoptionStatus() {
-        return adoptionStatus;
     }
 
     public void markAsAdopted(){

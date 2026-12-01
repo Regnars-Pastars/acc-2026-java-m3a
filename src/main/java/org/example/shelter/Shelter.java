@@ -3,21 +3,19 @@ import org.example.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import lombok.Getter;
 
+@Getter
 public class Shelter <T extends Animal>{
     private final List<T> animals = new ArrayList<>();
     public void addAnimal(T animal){
         animals.add(animal);
     }
 
-    public List<T> getAllAnimals(){
-        return animals;
-    }
-
     public List<T> findBySpecies(String species){
         List<T> animalSpecies = new ArrayList<>();
         for (T type : animals){
-            if (type.getSpecies().equals(species)){
+            if (type.getSpecies().equalsIgnoreCase(species)){
                 animalSpecies.add(type);
             }
         }
