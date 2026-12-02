@@ -3,9 +3,9 @@ package org.example.menu;
 import org.example.model.*;
 import org.example.shelter.Shelter;
 import java.util.Scanner;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class ConsoleMenu {
     private final Shelter<Animal> shelter;
     private final Scanner scanner =  new Scanner(System.in);
@@ -36,27 +36,31 @@ public class ConsoleMenu {
 
                     Animal animal = null;
 
-                    if (type.equalsIgnoreCase("Dog")) {
-                        animal = new Dog(new AnimalId(), name, age);
-
-                    } else if (type.equalsIgnoreCase("Cat")) {
-                        animal = new Cat(new AnimalId(), name, age);
-
-                    } else if (type.equalsIgnoreCase("Bird")) {
-                        animal = new Bird(new AnimalId(), name, age);
-
-                    } else if (type.equalsIgnoreCase("Monkey")) {
-                        animal = new Monkey(new AnimalId(), name, age);
-
-                    } else if (type.equalsIgnoreCase("Lizard")) {
-                        animal = new Lizard(new AnimalId(), name, age);
+                    switch (type.toLowerCase()){
+                        case "dog":
+                            animal = new Dog(new AnimalId(), name, age);
+                            break;
+                        case "cat":
+                            animal = new Cat(new AnimalId(), name, age);
+                            break;
+                        case "bird":
+                            animal = new Bird(new AnimalId(), name, age);
+                            break;
+                        case "monkey":
+                            animal = new Monkey(new AnimalId(), name, age);
+                            break;
+                        case "lizard":
+                            animal = new Lizard(new AnimalId(), name, age);
+                            break;
                     }
-
-                    if (animal != null) {
-                        shelter.addAnimal(animal);
-                        System.out.println("Success");
-                    } else {
-                        System.out.println("ERROR");
+                    switch (animal == null ? 0:1){
+                        case 1:
+                            shelter.addAnimal(animal);
+                            System.out.println("Success!");
+                            break;
+                        case 0:
+                            System.out.println("ERROR");
+                            break;
                     }
                     break;
                 case "2":
